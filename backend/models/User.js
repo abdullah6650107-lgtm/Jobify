@@ -1,0 +1,5 @@
+const mongoose = require('mongoose');
+const educationSchema=new mongoose.Schema({school:String,degree:String,field:String,startYear:Number,endYear:Number},{_id:false});
+const experienceSchema=new mongoose.Schema({company:String,title:String,location:String,startDate:String,endDate:String,current:Boolean,description:String},{_id:false});
+const schema = new mongoose.Schema({ name:{type:String,required:true,trim:true,maxlength:80},email:{type:String,required:true,unique:true,lowercase:true,trim:true},password:{type:String,required:true,select:false},role:{type:String,enum:['seeker','employer','admin'],default:'seeker'},company:{type:String,trim:true,maxlength:120},title:{type:String,trim:true,maxlength:120},location:{type:String,trim:true,maxlength:120},bio:{type:String,trim:true,maxlength:1000},skills:[{type:String,trim:true,maxlength:40}],education:[educationSchema],experience:[experienceSchema],avatar:{type:String,default:''},resume:{type:String},isActive:{type:Boolean,default:true}},{timestamps:true});
+module.exports=mongoose.model('User',schema);

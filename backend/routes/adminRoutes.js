@@ -1,0 +1,14 @@
+const r=require('express').Router(),c=require('../controllers/adminController'),{protect,allow}=require('../middleware/auth');
+r.use(protect,allow('admin'));
+r.get('/stats',c.stats);
+r.get('/users',c.users);
+r.patch('/users/:id',c.setUser);
+r.get('/jobs',c.jobs);
+r.get('/companies',c.companies);
+r.patch('/companies/:id',c.setCompany);
+r.get('/categories',c.categories);
+r.post('/categories',c.createCategory);
+r.patch('/categories/:id',c.updateCategory);
+r.delete('/categories/:id',c.deleteCategory);
+r.get('/reports',c.reports);
+module.exports=r;

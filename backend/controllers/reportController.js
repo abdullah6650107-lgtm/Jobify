@@ -1,0 +1,4 @@
+const Report=require('../models/Report');
+exports.create=async(req,res,next)=>{try{if(!req.body.job||!req.body.reason)return res.status(400).json({message:'Job and reason are required.'});const report=await Report.create({reporter:req.user._id,job:req.body.job,reason:req.body.reason});res.status(201).json({report});}catch(e){next(e)}};
+exports.list=async(req,res,next)=>{try{const reports=await Report.find().populate('reporter','name email').populate('job','title company').sort('-createdAt');res.json({reports});}catch(e){next(e)}};
+exports.update=async(req,res,next)=>{try{const report=await Report.findById(req.params.id);if(!report)return res.status(404).json({message:'Report not found.'});if(!['open','reviewed','resolved','dismissed'].includes(req.body.status))return res.status(400).json({message:'Invalid report status.'});report.status=req.body.status;await report.save();res.json({report});}catch(e){next(e)}};

@@ -1,0 +1,10 @@
+const r=require('express').Router(),c=require('../controllers/authController'),{protect}=require('../middleware/auth'),upload=require('../middleware/upload');
+r.post('/register',c.register);
+r.post('/login',c.login);
+r.post('/forgot-password',c.forgotPassword);
+r.get('/me',protect,c.me);
+r.patch('/me',protect,c.update);
+r.patch('/change-password',protect,c.changePassword);
+r.post('/resume',protect,upload.single('resume'),c.resume);
+r.post('/avatar',protect,upload.avatar.single('avatar'),c.avatar);
+module.exports=r;
